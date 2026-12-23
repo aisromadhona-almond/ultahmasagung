@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ultah Mas Agung</title>
+<meta name="claude:search" content="Kartu ulang tahun interaktif untuk Mas Agung dari temannya. Buka amplop, tiup lilin, lihat kembang api, baca surat, dan terbangkan lampion harapan. Tema pastel yang imut.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Gaegu:wght@700&family=Nunito:wght@400;700&display=swap">
+<style>
+:root{--kertas:#fffdf8;--tinta:#4b3a63;--emas:#ffe08a;--koral:#ff9ebb;--langit:#5f55a8;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:linear-gradient(#cfe8ff,#e9dcff 50%,#ffdcea) fixed;color:var(--tinta);font:17px/1.7 Nunito,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:460px;margin:auto;padding:40px 16px 80px}
+section{animation:muncul .9s both;min-width:0}
+@keyframes muncul{from{opacity:0;transform:translateY(26px)}}
+h1{font:700 clamp(2.3rem,11vw,3.3rem)/1.15 "Baloo 2","Comic Sans MS",serif;color:#e0527f;margin:6px 0;text-shadow:0 3px 0 #fff;text-wrap:balance}
+h2{font:700 1.5rem/1.3 "Baloo 2","Comic Sans MS",serif;margin:56px 0 12px}
+.tulis{font:600 1.6rem/1.35 Gaegu,"Comic Sans MS",cursive;color:var(--langit)}
+button{font:700 1rem Nunito,system-ui,sans-serif;background:var(--emas);color:var(--tinta);border:0;border-radius:99px;padding:14px 30px;cursor:pointer;box-shadow:0 5px 0 #e8b84a}
+button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+#amplop{display:block;width:100%;max-width:300px;margin:28px auto;background:none;box-shadow:none;padding:0;border-radius:8px;animation:ayun 2.4s ease-in-out infinite}
+@keyframes ayun{50%{transform:translateY(-12px) rotate(2deg)}}
+svg{width:100%;max-width:300px}
+.api{transform-box:fill-box;transform-origin:bottom;animation:goyang .4s infinite alternate;filter:drop-shadow(0 0 8px #ffd166)}
+@keyframes goyang{to{transform:scale(.85,1.15) rotate(5deg)}}
+.padam .api{display:none}
+.surat{background:var(--kertas) repeating-linear-gradient(transparent 0 31px,#2a214018 31px 32px);color:var(--tinta);text-align:left;padding:24px 22px;border-radius:6px;font:600 1.4rem/32px Gaegu,"Comic Sans MS",cursive;transform:rotate(-1deg);box-shadow:0 0 0 6px var(--koral),0 16px 30px #8a6fb055;border-radius:24px}
+.surat p{margin:0 0 32px}.surat p:last-child{margin:0;text-align:right}
+.kado{display:grid;gap:12px}
+.kado button{background:#ffffffb0;color:var(--tinta);border:3px dashed var(--koral);border-radius:24px;box-shadow:none;line-height:1.5}
+.kado button[aria-expanded=true]{background:var(--kertas);color:var(--tinta);border-style:solid;font-weight:400}
+input{width:100%;font:1rem Nunito,system-ui,sans-serif;padding:14px;border-radius:12px;border:2px solid var(--langit);background:#fff;color:var(--tinta);margin-bottom:12px}
+.lampion{position:fixed;bottom:-130px;width:74px;min-height:92px;padding:10px 5px;border-radius:45% 45% 25% 25%;background:linear-gradient(#ffe8a3,#ff9f5a);color:var(--tinta);font:600 .95rem/1.1 Gaegu,"Comic Sans MS",cursive;overflow:hidden;overflow-wrap:anywhere;box-shadow:0 0 36px #ffb35c;pointer-events:none;animation:naik 9s ease-in forwards}
+@keyframes naik{to{transform:translate(30px,-125vh) scale(.6)}}
+.balon{position:fixed;bottom:-120px;width:46px;height:58px;border-radius:50%;opacity:.85;pointer-events:none;animation:naik 8s linear forwards}
+.teman i{position:fixed;font-style:normal;font-size:34px;opacity:.85;pointer-events:none;animation:ayun 3s ease-in-out infinite}
+.teman i:nth-child(1){left:6px;bottom:10px}.teman i:nth-child(2){right:6px;bottom:10px;animation-delay:.8s}.teman i:nth-child(3){left:8px;top:10px;font-size:22px}.teman i:nth-child(4){right:8px;top:12px;font-size:26px;animation-delay:1.2s}
+#musik{margin-top:40px;background:none;color:var(--langit);box-shadow:none;border:2px solid var(--langit);padding:8px 18px}
+@media(prefers-reduced-motion:reduce){section,#amplop,.api{animation:none}.balon{display:none}.teman i{animation:none}}
+</style>
+<body>
+<audio id="lagu" src="lagu.mp3" loop preload="auto"></audio>
+<canvas id="langit" aria-hidden="true"></canvas>
+<div class="teman" aria-hidden="true"><i>&#128059;</i><i>&#128048;</i><i>&#11088;</i><i>&#127872;</i></div>
+<main>
+<section id="s1">
+  <p class="tulis">Ssst... ada surat buat kamu</p>
+  <h1>Mas Agung</h1>
+  <button id="amplop" type="button" aria-label="Buka amplop">
+    <svg viewBox="0 0 240 160"><rect x="4" y="4" width="232" height="152" rx="10" fill="#fbf3df"/><path d="M4 150L90 78M236 150L150 78" stroke="#d9c9a3" stroke-width="3" fill="none"/><path d="M6 10L120 100L234 10" fill="#f1e2bd" stroke="#d9c9a3" stroke-width="3"/><g><circle cx="98" cy="48" r="5" fill="#4b3a63"/><circle cx="142" cy="48" r="5" fill="#4b3a63"/><path d="M111 53q9 10 18 0" stroke="#4b3a63" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="83" cy="58" rx="9" ry="6" fill="#ff6f9c" opacity=".55"/><ellipse cx="157" cy="58" rx="9" ry="6" fill="#ff6f9c" opacity=".55"/></g><circle cx="120" cy="112" r="22" fill="#ff7b9f"/><text x="120" y="119" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">23</text></svg>
+  </button>
+  <p>Ketuk amplopnya</p>
+</section>
+<section id="s2" hidden>
+  <p class="tulis">2003 sampai hari ini</p>
+  <h1>23 tahun</h1>
+  <svg id="kue" viewBox="0 0 240 210" role="img" aria-label="Kue ulang tahun dengan tiga lilin">
+    <g fill="#8ecae6"><rect x="75" y="55" width="10" height="45"/><rect x="115" y="45" width="10" height="55"/><rect x="155" y="55" width="10" height="45"/></g>
+    <g fill="#ffd166"><path class="api" d="M80 28q13 18 0 26q-13-8 0-26"/><path class="api" d="M120 18q13 18 0 26q-13-8 0-26"/><path class="api" d="M160 28q13 18 0 26q-13-8 0-26"/></g>
+    <rect x="45" y="98" width="150" height="90" rx="12" fill="#ff7b89"/>
+    <path d="M45 110q0-12 12-12h126q12 0 12 12v14q-12 18-25 0q-12 22-25 0q-13 18-25 0q-12 22-25 0q-13 18-25 0q-12 14-25 0z" fill="#fbf3df"/>
+    <g><circle cx="98" cy="148" r="5" fill="#4b3a63"/><circle cx="142" cy="148" r="5" fill="#4b3a63"/><path d="M111 153q9 10 18 0" stroke="#4b3a63" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="83" cy="158" rx="9" ry="6" fill="#ff6f9c" opacity=".55"/><ellipse cx="157" cy="158" rx="9" ry="6" fill="#ff6f9c" opacity=".55"/></g>
+    <rect x="25" y="188" width="190" height="10" rx="5" fill="#ffd166"/>
+  </svg>
+  <p>Merem dulu, bikin satu permintaan.</p>
+  <button id="tiup" type="button">Tiup lilinnya</button>
+</section>
+<section id="s3" hidden>
+  <h1>Selamat ulang tahun!</h1>
+  <p class="tulis">Semoga yang barusan kamu minta, dikabulkan</p>
+  <div class="surat" style="margin-top:24px">
+    <p>Di perputaran semesta yang ke-365 ini, selamat bertambah usia, manusia baik!</p>
+    <p>Satu putaran lagi telah kau lalui, dengan segala cerita yang tak selalu mudah, tawa yang tak selalu lepas, dan doa-doa yang mungkin masih diam-diam kau langitkan.</p>
+    <p>Semoga pada putaran berikutnya, semesta lebih ramah menyambut langkahmu. Semoga hal-hal baik menemukan jalannya menuju kepadamu, semoga segala yang sedang kau usahakan perlahan menemukan muaranya.</p>
+    <p>Tetaplah tumbuh, tanpa terburu-buru. Tetaplah menjadi dirimu, tanpa harus selalu memenuhi ekspektasi dunia.</p>
+    <p>Selamat bertambah usia. Semoga hidup semakin banyak memberimu alasan untuk bersyukur dan berbahagia.</p>
+    <p>Aisyah</p>
+  </div>
+  <h2>Ada tiga kado kecil</h2>
+  <div class="kado">
+    <button type="button" aria-expanded="false" data-isi="Voucher didengerin curhat sepuasnya, tanpa dihakimi.">Kado pertama</button>
+    <button type="button" aria-expanded="false" data-isi="Voucher ditemenin makan. Yang ulang tahun tetap boleh nraktir.">Kado kedua</button>
+    <button type="button" aria-expanded="false" data-isi="Satu doa: semoga langkahmu dimudahkan dan orang baik selalu ada di sekitarmu. Aamiin.">Kado ketiga</button>
+  </div>
+  <h2>Terbangkan harapanmu</h2>
+  <p>Tulis satu harapan, lalu lepas ke langit. Nggak disimpan di mana pun.</p>
+  <label for="harap" hidden>Harapanmu</label>
+  <input id="harap" maxlength="40" placeholder="Aku pengen..." aria-label="Harapanmu">
+  <button id="lepas" type="button">Terbangkan lampion</button>
+  <p id="pesan" class="tulis" role="status"></p>
+  <button id="musik" type="button">Matikan musik</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let ac;
+function nada(){if(!main_on)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();let t=ac.currentTime+.1;
+[[392,.3],[392,.2],[440,.5],[392,.5],[523,.5],[494,.9],[392,.3],[392,.2],[440,.5],[392,.5],[587,.5],[523,.9],[392,.3],[392,.2],[784,.5],[659,.5],[523,.5],[494,.5],[440,.9],[698,.3],[698,.2],[659,.5],[523,.5],[587,.5],[523,1.2]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);t+=d})}catch(e){}}
+
+let main_on=true,ulang;
+const c=$('langit'),x=c.getContext('2d');let W,H,bintang=[],api=[];
+const tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function ukur(){W=c.width=innerWidth;H=c.height=innerHeight;bintang=Array.from({length:110},()=>[Math.random()*W,Math.random()*H,Math.random()*1.6+.3,Math.random()*6])}
+ukur();addEventListener('resize',ukur);
+function gambar(t){x.clearRect(0,0,W,H);x.fillStyle='#fff';x.shadowColor='#fff';bintang.forEach(([a,b,r,f])=>{x.globalAlpha=.4+.5*Math.abs(Math.sin(t/900+f));x.beginPath();x.arc(a,b,r,0,7);x.fill()});
+api=api.filter(p=>p.u>0);api.forEach(p=>{p.x+=p.dx;p.y+=p.dy;p.dy+=.04;p.u-=.014;x.globalAlpha=Math.max(p.u,0);x.fillStyle=p.w;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()});
+x.globalAlpha=1;if(!tenang||api.length)requestAnimationFrame(gambar)}
+requestAnimationFrame(gambar);
+function ledak(){if(tenang)return;const a=Math.random()*W,b=H*(.1+Math.random()*.35),w=['#ffb703','#ff5d8f','#4ea8de','#7bc96f'][Math.random()*4|0];for(let i=0;i<60;i++){const s=Math.random()*3.5+.5,r=i/60*6.283;api.push({x:a,y:b,dx:Math.cos(r)*s,dy:Math.sin(r)*s,u:1,w})}}
+function balon(){const b=document.createElement('i');b.className='balon';b.style.left=Math.random()*85+'vw';b.style.background=['#ffd166','#ff7b89','#8ecae6'][Math.random()*3|0];b.style.animationDelay=Math.random()*2+'s';b.onanimationend=()=>b.remove();document.body.appendChild(b)}
+const l=$('lagu');let pakaiNada=false;
+function putar(){main_on=true;const gagal=()=>{pakaiNada=true;nada();clearInterval(ulang);ulang=setInterval(nada,15000)};if(l.error||pakaiNada)gagal();else l.play().catch(gagal);$('musik').textContent='Matikan musik'}
+function henti(){main_on=false;clearInterval(ulang);l.pause();if(ac){ac.close();ac=null}$('musik').textContent='Nyalakan musik'}
+function pindah(a,b){$(a).hidden=true;$(b).hidden=false;scrollTo(0,0)}
+$('amplop').onclick=()=>{pindah('s1','s2')};
+$('tiup').onclick=()=>{$('tiup').disabled=true;$('kue').classList.add('padam');putar();setTimeout(()=>{pindah('s2','s3');for(let i=0;i<8;i++)setTimeout(ledak,i*350);for(let i=0;i<12;i++)balon()},900)};
+document.querySelectorAll('.kado button').forEach(b=>b.onclick=()=>{b.textContent=b.dataset.isi;b.setAttribute('aria-expanded','true');ledak();if(tenang)return;});
+$('lepas').onclick=()=>{const d=document.createElement('div');d.className='lampion';d.textContent=$('harap').value.trim()||'Aamiin';d.style.left=20+Math.random()*50+'vw';d.onanimationend=()=>d.remove();document.body.appendChild(d);$('harap').value='';$('pesan').textContent='Udah terbang. Aku ikut aamiin-in.'};
+$('musik').onclick=()=>main_on?henti():putar();
+</script>
+</body>
+</html>
